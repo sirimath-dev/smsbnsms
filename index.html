@@ -1,63 +1,226 @@
-<h1 style="display:none;">SIRIMATH</h1><div class="wrap">
-  <iframe src="https://sms-bomb-mauve.vercel.app/" title="SIRIMATH"></iframe>
-  <button class="top-btn">𝑪𝒓𝒊𝒎𝒂 𝑺𝒊𝒓𝒊𝒎𝒂𝒕𝒉 𝒉𝒕𝒕𝒐 🫦</button>
-</div><style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090d">
+<title>SIRIMATH | Private Access</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#07090d;
+  --panel:rgba(17,21,29,.88);
+  --line:rgba(255,255,255,.11);
+  --muted:#9299a8;
+  --white:#f7f8fb;
+  --green:#25d366;
 }
+* {margin:0;padding:0;box-sizing:border-box}
+html,body {width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Inter,Arial,sans-serif}
+button,input {font:inherit}
+button {cursor:pointer}
+.hidden {display:none!important}
+#websiteWrap {position:fixed;inset:0;background:#fff}
+#website {position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
 
-html, body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  font-family: sans-serif;
+/* shared backdrop */
+.screen {
+  position:fixed;inset:0;z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  padding:22px;
+  background:
+    radial-gradient(ellipse at 18% 18%,rgba(66,91,140,.18),transparent 42%),
+    radial-gradient(ellipse at 85% 82%,rgba(37,211,102,.09),transparent 38%),
+    rgba(4,6,10,.96);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
 }
-
-.wrap {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  background: white;
-  overflow: hidden;
+.card {
+  width:min(390px,100%);
+  padding:34px 27px 25px;
+  border:1px solid var(--line);
+  border-radius:27px;
+  background:linear-gradient(145deg,rgba(25,30,41,.96),rgba(11,14,20,.97));
+  box-shadow:0 28px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05);
+  text-align:center;
+  animation:rise .55s cubic-bezier(.2,.8,.2,1) both;
 }
-
-.wrap iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
+@keyframes rise {
+  from {opacity:0;transform:translateY(18px) scale(.97)}
+  to {opacity:1;transform:translateY(0) scale(1)}
 }
-
-.top-btn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  width: min(200px, 85vw);
-  min-height: 48px;
-  padding: 10px 12px;
-
-  opacity: 0.0;
-  cursor: pointer;
-  z-index: 10;
-
-  border: none;
-  border-radius: 10px;
-  font-weight: bold;
-  font-size: 15px;
+.brand {
+  color:var(--white);font-size:31px;font-weight:900;
+  letter-spacing:6px;text-indent:6px;
 }
+.eyebrow {
+  color:#8e97a8;font-size:10px;letter-spacing:3px;
+  margin:11px 0 27px;
+}
+.field {
+  width:100%;height:51px;padding:0 16px;margin:0 0 12px;
+  border:1px solid rgba(255,255,255,.12);border-radius:13px;
+  background:rgba(3,5,9,.58);color:white;outline:none;
+  text-align:center;transition:border-color .2s,box-shadow .2s;
+}
+.field::placeholder {color:#737c8c;letter-spacing:1px;font-size:12px}
+.field:focus {border-color:rgba(255,255,255,.48);box-shadow:0 0 0 3px rgba(255,255,255,.055)}
+.primary {
+  width:100%;height:51px;border:0;border-radius:13px;
+  background:linear-gradient(110deg,#fff,#dfe5ee);
+  color:#090b10;font-size:12px;font-weight:850;letter-spacing:1.1px;
+  box-shadow:0 8px 25px rgba(255,255,255,.10);
+  transition:transform .2s,filter .2s;
+}
+.primary:active,.join:active,.later:active {transform:scale(.98)}
+#error {min-height:17px;margin-top:12px;color:#ff8585;font-size:12px}
+.foot {margin-top:22px;color:#697283;font-size:9px;letter-spacing:2.4px}
 
-@media (max-width: 600px) {
-  .top-btn {
-    width: 180px;
-    min-height: 45px;
-    font-size: 14px;
-  }
+/* loading screen */
+.loading-card {width:min(360px,100%);text-align:center}
+.loading-brand {font-size:34px;font-weight:900;letter-spacing:7px;text-indent:7px;color:white}
+.loading-caption {color:#98a1b0;font-size:10px;letter-spacing:3px;margin:13px 0 12px}
+.welcome-name {color:#e5e9f0;font-size:12px;letter-spacing:1.2px;margin-bottom:28px;overflow-wrap:anywhere}
+.track {height:5px;width:100%;border-radius:20px;background:#252b36;overflow:hidden}
+.bar {height:100%;width:0;background:linear-gradient(90deg,#9da9bc,#fff);border-radius:20px;box-shadow:0 0 18px rgba(255,255,255,.5);transition:width .18s linear}
+.percent {color:white;font-size:13px;font-weight:700;margin-top:15px}
+.status {color:#858e9e;font-size:11px;margin-top:8px}
+
+/* username badge overlay on the page */
+.user-badge {
+  position:fixed;z-index:50;top:max(15px,env(safe-area-inset-top));
+  right:15px;max-width:min(75vw,290px);
+  display:flex;align-items:center;gap:10px;
+  padding:9px 14px 9px 9px;border:1px solid rgba(255,255,255,.19);
+  border-radius:999px;background:rgba(12,16,23,.78);
+  color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.24);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  animation:badgeIn .5s ease both;
+}
+@keyframes badgeIn {from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.avatar {
+  flex:0 0 29px;width:29px;height:29px;border-radius:50%;
+  display:grid;place-items:center;background:linear-gradient(135deg,#fff,#aeb9ca);
+  color:#10141b;font-size:12px;font-weight:900;text-transform:uppercase;
+}
+.badge-copy {min-width:0;text-align:left}
+.badge-label {display:block;color:#a5adba;font-size:8px;letter-spacing:1.5px;margin-bottom:2px}
+.badge-name {display:block;color:#fff;font-size:11px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+
+/* channel popup */
+.popup-screen {background:rgba(3,5,9,.76)}
+.popup-card {
+  position:relative;width:min(390px,100%);padding:31px 26px 25px;
+  border:1px solid rgba(255,255,255,.14);border-radius:28px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(37,211,102,.13),transparent 42%),
+    linear-gradient(145deg,#171e25,#0b1016);
+  color:white;text-align:center;
+  box-shadow:0 30px 100px rgba(0,0,0,.6),0 0 55px rgba(37,211,102,.055);
+  animation:rise .48s cubic-bezier(.2,.8,.2,1) both;
+}
+.close {
+  position:absolute;top:13px;right:14px;width:32px;height:32px;
+  border:1px solid rgba(255,255,255,.10);border-radius:50%;
+  color:#aab3bf;background:rgba(255,255,255,.055);font-size:18px;
+}
+.channel-mark {
+  width:72px;height:72px;margin:2px auto 19px;border-radius:23px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#35e17c,#159b4d);
+  color:#06150b;font-size:34px;font-weight:900;
+  box-shadow:0 10px 35px rgba(37,211,102,.22);
+}
+.channel-tag {
+  color:#65e494;font-size:9px;font-weight:800;letter-spacing:2.8px;
+  margin-bottom:10px;
+}
+.popup-card h2 {font-size:24px;letter-spacing:-.5px;margin-bottom:10px}
+.popup-card p {
+  max-width:290px;margin:0 auto 24px;color:#a5afbb;
+  font-size:13px;line-height:1.75;
+}
+.join {
+  width:100%;height:51px;border:0;border-radius:14px;
+  background:linear-gradient(110deg,#35e17c,#20bd61);
+  color:#06150b;font-size:12px;font-weight:900;letter-spacing:.8px;
+  box-shadow:0 9px 26px rgba(37,211,102,.16);
+  transition:transform .2s,filter .2s;
+}
+.later {
+  width:100%;height:47px;margin-top:10px;border:1px solid rgba(255,255,255,.10);
+  border-radius:14px;background:rgba(255,255,255,.045);
+  color:#c1c8d2;font-size:11px;font-weight:700;letter-spacing:.8px;
+}
+.popup-foot {color:#687483;font-size:9px;letter-spacing:2px;margin-top:21px}
+
+@media(max-width:420px) {
+  .card {padding:30px 22px 23px;border-radius:23px}
+  .popup-card {padding:29px 21px 23px;border-radius:24px}
+  .popup-card h2 {font-size:22px}
+  .user-badge {top:max(10px,env(safe-area-inset-top));right:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
+</head>
+<body>
+
+<div id="websiteWrap">
+  <iframe id="website" src="about:blank" title="SIRIMATH Website"></iframe>
+</div>
+
+<!-- LOGIN -->
+<div class="screen" id="lockScreen">
+  <div class="card">
+    <div class="brand">SIRIMATH</div>
+    <div class="eyebrow">PRIVATE ACCESS SYSTEM</div>
+    <form id="loginForm">
+      <input class="field" type="text" id="username" placeholder="ENTER USERNAME" maxlength="40" autocomplete="username" required>
+      <input class="field" type="password" id="key" placeholder="ENTER ACCESS KEY" autocomplete="off" required>
+      <button class="primary" type="submit">UNLOCK WEBSITE&nbsp; →</button>
+      <div id="error" role="alert"></div>
+    </form>
+    <div class="foot">© SIRIMATH DEV</div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div class="screen hidden" id="loadingScreen">
+  <div class="loading-card">
+    <div class="loading-brand">SIRIMATH</div>
+    <div class="loading-caption">INITIALIZING WEBSITE</div>
+    <div class="welcome-name" id="welcomeName"></div>
+    <div class="track"><div class="bar" id="progress"></div></div>
+    <div class="percent" id="percent">0%</div>
+    <div class="status" id="status">Preparing your experience...</div>
+  </div>
+</div>
+
+<!-- USERNAME DISPLAYED OVER WEBSITE -->
+<div class="user-badge hidden" id="userBadge">
+  <div class="avatar" id="userInitial">S</div>
+  <div class="badge-copy">
+    <span class="badge-label">LOGGED IN AS</span>
+    <span class="badge-name" id="badgeName"></span>
+  </div>
+</div>
+
+<!-- WHATSAPP CHANNEL POPUP -->
+<div class="screen popup-screen hidden" id="channelScreen">
+  <div class="popup-card" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <button class="close" id="closePopup" aria-label="Close">×</button>
+    <div class="channel-mark">↗</div>
+    <div class="channel-tag">SIRIMATH OFFICIAL</div>
+    <h2 id="popupTitle">Stay Connected</h2>
+    <p>Join our WhatsApp channel to get the latest SIRIMATH updates, announcements and news. Thanks for being here!</p>
+    <button class="join" id="joinBtn">JOIN WHATSAPP CHANNEL&nbsp; ↗</button>
+    <button class="later" id="laterBtn">MAYBE LATER</button>
+    <div class="popup-foot">THANK YOU FOR YOUR SUPPORT</div>
+  </div>
+</div>
+
+<script>Function(atob("CmNvbnN0IEFDQ0VTU19LRVkgPSAic2lyaW1hdGgiOwpjb25zdCBXRUJTSVRFX1VSTCA9ICJodHRwczovL3NpcmltYXRoLXNibWIubmV0bGlmeS5hcHAvIjsKY29uc3QgQ0hBTk5FTF9VUkwgPSAiaHR0cHM6Ly93aGF0c2FwcC5jb20vY2hhbm5lbC8wMDI5VmI5TkxpNUZpOHhZNXRpaUZ0MzkiOwpjb25zdCAkID0gaWQgPT4gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoaWQpOwoKY29uc3QgbG9naW5TY3JlZW4gPSAkKCJsb2NrU2NyZWVuIik7CmNvbnN0IGxvYWRpbmdTY3JlZW4gPSAkKCJsb2FkaW5nU2NyZWVuIik7CmNvbnN0IGNoYW5uZWxTY3JlZW4gPSAkKCJjaGFubmVsU2NyZWVuIik7CmNvbnN0IHdlYnNpdGUgPSAkKCJ3ZWJzaXRlIik7CmNvbnN0IHByb2dyZXNzID0gJCgicHJvZ3Jlc3MiKTsKY29uc3QgcGVyY2VudCA9ICQoInBlcmNlbnQiKTsKY29uc3Qgc3RhdHVzVGV4dCA9ICQoInN0YXR1cyIpOwpjb25zdCB1c2VyQmFkZ2UgPSAkKCJ1c2VyQmFkZ2UiKTsKbGV0IHZpc2l0b3JOYW1lID0gIiI7CgokKCJsb2dpbkZvcm0iKS5hZGRFdmVudExpc3RlbmVyKCJzdWJtaXQiLCBldmVudCA9PiB7CiAgICBldmVudC5wcmV2ZW50RGVmYXVsdCgpOwoKICAgIGNvbnN0IHVzZXJuYW1lID0gJCgidXNlcm5hbWUiKS52YWx1ZS50cmltKCk7CiAgICBjb25zdCBrZXkgPSAkKCJrZXkiKS52YWx1ZS50cmltKCk7CgogICAgaWYgKCF1c2VybmFtZSkgewogICAgICAgICQoImVycm9yIikudGV4dENvbnRlbnQgPSAiUGxlYXNlIGVudGVyIGEgdXNlcm5hbWUuIjsKICAgICAgICByZXR1cm47CiAgICB9CgogICAgaWYgKGtleSAhPT0gQUNDRVNTX0tFWSkgewogICAgICAgICQoImVycm9yIikudGV4dENvbnRlbnQgPSAiSW5jb3JyZWN0IGFjY2VzcyBrZXkuIFRyeSBhZ2Fpbi4iOwogICAgICAgICQoImtleSIpLnZhbHVlID0gIiI7CiAgICAgICAgJCgia2V5IikuZm9jdXMoKTsKICAgICAgICByZXR1cm47CiAgICB9CgogICAgdmlzaXRvck5hbWUgPSB1c2VybmFtZTsKICAgICQoImVycm9yIikudGV4dENvbnRlbnQgPSAiIjsKICAgICQoIndlbGNvbWVOYW1lIikudGV4dENvbnRlbnQgPSAiV0VMQ09NRSwgIiArIHZpc2l0b3JOYW1lOwogICAgJCgiYmFkZ2VOYW1lIikudGV4dENvbnRlbnQgPSB2aXNpdG9yTmFtZTsKCiAgICBsb2dpblNjcmVlbi5jbGFzc0xpc3QuYWRkKCJoaWRkZW4iKTsKICAgIGxvYWRpbmdTY3JlZW4uY2xhc3NMaXN0LnJlbW92ZSgiaGlkZGVuIik7CiAgICBzdGFydExvYWRpbmcoKTsKfSk7CgpmdW5jdGlvbiBzdGFydExvYWRpbmcoKSB7CiAgICBjb25zdCBtZXNzYWdlcyA9IFsKICAgICAgICAiUHJlcGFyaW5nIHlvdXIgZXhwZXJpZW5jZS4uLiIsCiAgICAgICAgIkNvbm5lY3RpbmcgdG8gd2Vic2l0ZS4uLiIsCiAgICAgICAgIkxvYWRpbmcgcmVzb3VyY2VzLi4uIiwKICAgICAgICAiQWxtb3N0IHJlYWR5Li4uIgogICAgXTsKCiAgICBsZXQgdmFsdWUgPSAwOwogICAgY29uc3QgdGltZXIgPSBzZXRJbnRlcnZhbCgoKSA9PiB7CiAgICAgICAgdmFsdWUgPSBNYXRoLm1pbig5NSwgdmFsdWUgKyBNYXRoLmZsb29yKE1hdGgucmFuZG9tKCkgKiA0KSArIDEpOwogICAgICAgIHByb2dyZXNzLnN0eWxlLndpZHRoID0gdmFsdWUgKyAiJSI7CiAgICAgICAgcGVyY2VudC50ZXh0Q29udGVudCA9IHZhbHVlICsgIiUiOwogICAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBtZXNzYWdlc1tNYXRoLm1pbigzLCBNYXRoLmZsb29yKHZhbHVlIC8gMjUpKV07CiAgICB9LCAxMDApOwoKICAgIHdlYnNpdGUub25sb2FkID0gKCkgPT4gewogICAgICAgIGNsZWFySW50ZXJ2YWwodGltZXIpOwogICAgICAgIHByb2dyZXNzLnN0eWxlLndpZHRoID0gIjEwMCUiOwogICAgICAgIHBlcmNlbnQudGV4dENvbnRlbnQgPSAiMTAwJSI7CiAgICAgICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9ICJZb3VyIHdlYnNpdGUgaXMgcmVhZHkiOwoKICAgICAgICBzZXRUaW1lb3V0KCgpID0+IHsKICAgICAgICAgICAgbG9hZGluZ1NjcmVlbi5jbGFzc0xpc3QuYWRkKCJoaWRkZW4iKTsKICAgICAgICAgICAgdXNlckJhZGdlLmNsYXNzTGlzdC5yZW1vdmUoImhpZGRlbiIpOwogICAgICAgICAgICBzZXRUaW1lb3V0KCgpID0+IGNoYW5uZWxTY3JlZW4uY2xhc3NMaXN0LnJlbW92ZSgiaGlkZGVuIiksIDQ1MCk7CiAgICAgICAgfSwgNjUwKTsKICAgIH07CgogICAgd2Vic2l0ZS5zcmMgPSBXRUJTSVRFX1VSTDsKfQoKJCgiam9pbkJ0biIpLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgKCkgPT4gewogICAgd2luZG93Lm9wZW4oQ0hBTk5FTF9VUkwsICJfYmxhbmsiLCAibm9vcGVuZXIsbm9yZWZlcnJlciIpOwogICAgY2hhbm5lbFNjcmVlbi5jbGFzc0xpc3QuYWRkKCJoaWRkZW4iKTsKfSk7CgokKCJsYXRlckJ0biIpLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgKCkgPT4gewogICAgY2hhbm5lbFNjcmVlbi5jbGFzc0xpc3QuYWRkKCJoaWRkZW4iKTsKfSk7CgokKCJjbG9zZVBvcHVwIikuYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLCAoKSA9PiB7CiAgICBjaGFubmVsU2NyZWVuLmNsYXNzTGlzdC5hZGQoImhpZGRlbiIpOwp9KTsK"))();</script>
+</body>
+</html>
